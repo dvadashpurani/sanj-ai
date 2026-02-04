@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Q&A Bot - Run Instructions
 
-## Getting Started
+## Prerequisites
+1.  **Node.js Installed**: Download from nodejs.org.
+2.  **MongoDB Atlas**: A free cluster with a connection string.
+3.  **Google Gemini API Key**: Free key from Google AI Studio.
+4.  **Clerk Account**: Free account for authentication.
 
-First, run the development server:
+## Setup Steps
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1.  **Environment Variables**
+    - Open the file `.env.local` in this folder.
+    - Fill in your keys:
+      ```bash
+      MONGODB_URI=...
+      GOOGLE_API_KEY=...
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=...
+      CLERK_SECRET_KEY=...
+      ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2.  **Install Dependencies**
+    Open your terminal in this folder and run:
+    ```bash
+    npm install
+    ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3.  **Run the App**
+    ```bash
+    npm run dev
+    ```
+    - Open your browser to: [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How to Upload Data (Admin)
 
-## Learn More
+1.  **Login**: Click the user icon in the top right to sign in.
+2.  **Admin Check**: Ensure you have set your "role: admin" metadata in Clerk (as explained previously).
+3.  **Upload**:
+    - You will see an "Upload" area in the right sidebar (only visible to Admins).
+    - Select your `.docx` file.
+    - Click Upload.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Files Provided
+- `dummy_faq_simple.txt`: Use this to copy-paste into a Word doc for the "Side Panel" FAQs.
+- `dummy_knowledge_rich.txt`: Use this for the "Main Chat" knowledge (supports images/charts).
